@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Principales Plataformas de IA — Guía de Referencia</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0F0F1A; color: #E8E8F0; font-family: Georgia, 'Times New Roman', serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1a1a2e; }
+    ::-webkit-scrollbar-thumb { background: #6C63FF; border-radius: 3px; }
+    .pill-btn { cursor: pointer; border: none; transition: all 0.2s; font-family: inherit; }
+    .pill-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+    .row-hover:hover { background: rgba(108,99,255,0.08) !important; }
+    input::placeholder { color: #555570; }
+    input { outline: none; }
+    @media (max-width: 600px) {
+      .table-grid { grid-template-columns: 1.2fr 1fr 2fr 0.4fr 0.4fr !important; }
+      .hide-mobile { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const platforms = [
+      // TEXTO Y CHAT
+      { category: "Texto y Chat", name: "Claude", url: "https://claude.ai", company: "Anthropic", free: true, paid: true, highlight: "Enfocado en seguridad, ideal para documentos largos y análisis profundo" },
+      { category: "Texto y Chat", name: "ChatGPT", url: "https://chatgpt.com", company: "OpenAI", free: true, paid: true, highlight: "El más popular, gran ecosistema y plugins" },
+      { category: "Texto y Chat", name: "Gemini", url: "https://gemini.google.com", company: "Google", free: true, paid: true, highlight: "Integración con Google Workspace, búsqueda en tiempo real" },
+      { category: "Texto y Chat", name: "Copilot", url: "https://copilot.microsoft.com", company: "Microsoft", free: true, paid: true, highlight: "Integrado en Office 365 y Windows" },
+      { category: "Texto y Chat", name: "Grok", url: "https://grok.com", company: "xAI", free: true, paid: true, highlight: "Integrado con X (Twitter), tono sin filtros" },
+      { category: "Texto y Chat", name: "DeepSeek", url: "https://deepseek.com", company: "DeepSeek (China)", free: true, paid: false, highlight: "Potente modelo de código abierto, causó gran revuelo global" },
+      { category: "Texto y Chat", name: "Meta AI", url: "https://ai.meta.com", company: "Meta", free: true, paid: false, highlight: "Integrado en WhatsApp, Instagram y Facebook" },
+      { category: "Texto y Chat", name: "Mistral", url: "https://mistral.ai", company: "Mistral AI", free: true, paid: true, highlight: "Modelo europeo líder de código abierto" },
+      { category: "Texto y Chat", name: "Perplexity", url: "https://perplexity.ai", company: "Perplexity AI", free: true, paid: true, highlight: "Motor de búsqueda con IA y fuentes citadas" },
+      { category: "Texto y Chat", name: "Pi", url: "https://pi.ai", company: "Inflection AI", free: true, paid: false, highlight: "Conversaciones emocionales orientadas al coaching" },
+      { category: "Texto y Chat", name: "LLaMA", url: "https://llama.meta.com", company: "Meta", free: true, paid: false, highlight: "Código abierto, se puede ejecutar localmente en tu computadora" },
+      { category: "Texto y Chat", name: "Command R", url: "https://cohere.com", company: "Cohere", free: false, paid: true, highlight: "RAG empresarial y flujos de trabajo de negocios" },
+
+      // IMAGEN
+      { category: "Imagen", name: "DALL·E 3", url: "https://openai.com/dall-e-3", company: "OpenAI", free: false, paid: true, highlight: "Dentro de ChatGPT, sigue las indicaciones con gran precisión" },
+      { category: "Imagen", name: "Midjourney", url: "https://midjourney.com", company: "Midjourney", free: false, paid: true, highlight: "La mejor calidad artística y cinematográfica" },
+      { category: "Imagen", name: "Stable Diffusion", url: "https://stability.ai", company: "Stability AI", free: true, paid: true, highlight: "Código abierto, altamente personalizable" },
+      { category: "Imagen", name: "Adobe Firefly", url: "https://firefly.adobe.com", company: "Adobe", free: true, paid: true, highlight: "Seguro para uso comercial, integrado en Photoshop" },
+      { category: "Imagen", name: "Canva AI", url: "https://canva.com", company: "Canva", free: true, paid: true, highlight: "Diseño sencillo para no diseñadores" },
+      { category: "Imagen", name: "Ideogram", url: "https://ideogram.ai", company: "Ideogram", free: true, paid: true, highlight: "El mejor para texto dentro de imágenes (logos, carteles)" },
+      { category: "Imagen", name: "Leonardo AI", url: "https://leonardo.ai", company: "Leonardo", free: true, paid: true, highlight: "Arte para videojuegos, personajes y arte conceptual" },
+      { category: "Imagen", name: "Imagen", url: "https://gemini.google.com", company: "Google", free: false, paid: true, highlight: "Modelo de imágenes de Google integrado en Gemini" },
+      { category: "Imagen", name: "Bing Image Creator", url: "https://www.bing.com/create", company: "Microsoft", free: true, paid: false, highlight: "Acceso gratuito a DALL·E a través de Bing" },
+      { category: "Imagen", name: "Grok Aurora", url: "https://grok.com", company: "xAI", free: true, paid: true, highlight: "Integrado en Grok en la plataforma X" },
+
+      // VIDEO
+      { category: "Video", name: "Sora (cerrado)", url: "https://sora.com", company: "OpenAI", free: false, paid: true, highlight: "Clips fotorrealistas y de larga duración — plataforma cerrada al público" },
+      { category: "Video", name: "Runway", url: "https://runwayml.com", company: "Runway", free: true, paid: true, highlight: "Herramientas profesionales usadas por cineastas" },
+      { category: "Video", name: "Pika", url: "https://pika.art", company: "Pika Labs", free: true, paid: true, highlight: "Clips cortos divertidos y accesibles para principiantes" },
+      { category: "Video", name: "Kling", url: "https://klingai.com", company: "Kuaishou", free: true, paid: true, highlight: "Movimiento realista de alta calidad" },
+      { category: "Video", name: "Luma Dream Machine", url: "https://lumalabs.ai", company: "Luma AI", free: true, paid: true, highlight: "Calidad impresionante, nivel gratuito muy popular" },
+      { category: "Video", name: "Google Veo", url: "https://deepmind.google/technologies/veo", company: "Google", free: false, paid: true, highlight: "Competidor de Sora, integrado en Gemini" },
+      { category: "Video", name: "Synthesia", url: "https://synthesia.io", company: "Synthesia", free: false, paid: true, highlight: "Presentadores con avatares de IA para videos de capacitación" },
+      { category: "Video", name: "HeyGen", url: "https://heygen.com", company: "HeyGen", free: true, paid: true, highlight: "Videos con avatares y cabezas parlantes" },
+
+      // AUDIO Y MÚSICA
+      { category: "Audio y Música", name: "Suno", url: "https://suno.com", company: "Suno", free: true, paid: true, highlight: "Canciones completas a partir de texto — cualquier género" },
+      { category: "Audio y Música", name: "Udio", url: "https://udio.com", company: "Udio", free: true, paid: true, highlight: "Generación musical de alta fidelidad" },
+      { category: "Audio y Música", name: "ElevenLabs", url: "https://elevenlabs.io", company: "ElevenLabs", free: true, paid: true, highlight: "Clonación de voz y texto a voz realista" },
+      { category: "Audio y Música", name: "Murf", url: "https://murf.ai", company: "Murf AI", free: true, paid: true, highlight: "Locuciones para videos y presentaciones" },
+      { category: "Audio y Música", name: "Descript", url: "https://descript.com", company: "Descript", free: true, paid: true, highlight: "Edición de podcasts y video con voz de IA" },
+
+      // PROGRAMACIÓN
+      { category: "Programación", name: "GitHub Copilot", url: "https://github.com/features/copilot", company: "GitHub / Microsoft", free: true, paid: true, highlight: "Sugerencias de código en línea en VS Code" },
+      { category: "Programación", name: "Cursor", url: "https://cursor.com", company: "Cursor", free: true, paid: true, highlight: "Editor de código con IA como núcleo, muy popular" },
+      { category: "Programación", name: "Claude Code", url: "https://claude.ai/code", company: "Anthropic", free: true, paid: true, highlight: "Programación agencial desde la terminal" },
+      { category: "Programación", name: "Replit AI", url: "https://replit.com", company: "Replit", free: true, paid: true, highlight: "Crear y desplegar aplicaciones directamente en el navegador" },
+      { category: "Programación", name: "Tabnine", url: "https://tabnine.com", company: "Tabnine", free: true, paid: true, highlight: "Autocompletado de código centrado en privacidad" },
+      { category: "Programación", name: "v0", url: "https://v0.dev", company: "Vercel", free: true, paid: true, highlight: "Genera interfaces React a partir de indicaciones de texto" },
+
+      // PRODUCTIVIDAD
+      { category: "Productividad", name: "Claude Cowork", url: "https://claude.com/product/cowork", company: "Anthropic", free: false, paid: true, highlight: "Herramienta de escritorio para no desarrolladores que automatiza archivos y gestión de tareas" },
+      { category: "Productividad", name: "Notion AI", url: "https://notion.so", company: "Notion", free: false, paid: true, highlight: "Resumir, escribir y buscar dentro de Notion" },
+      { category: "Productividad", name: "Grammarly AI", url: "https://grammarly.com", company: "Grammarly", free: true, paid: true, highlight: "Asistente de escritura integrado en todas tus apps" },
+      { category: "Productividad", name: "Otter.ai", url: "https://otter.ai", company: "Otter", free: true, paid: true, highlight: "Transcripción y resúmenes de reuniones" },
+      { category: "Productividad", name: "Glean", url: "https://glean.com", company: "Glean", free: false, paid: true, highlight: "Búsqueda empresarial con IA en todas tus herramientas" },
+
+      // FINANZAS
+      { category: "Finanzas", name: "Bloomberg AI", url: "https://bloomberg.com/ai", company: "Bloomberg", free: false, paid: true, highlight: "Datos de mercado, noticias y análisis financiero impulsados por IA" },
+      { category: "Finanzas", name: "Kensho", url: "https://kensho.com", company: "S&P Global", free: false, paid: true, highlight: "Análisis financiero e inteligencia de mercados" },
+      { category: "Finanzas", name: "Vertus", url: "https://vertus.ai", company: "Vertus", free: false, paid: true, highlight: "Herramientas nativas de IA diseñadas específicamente para profesionales de finanzas" },
+      { category: "Finanzas", name: "Alphasense", url: "https://alpha-sense.com", company: "AlphaSense", free: false, paid: true, highlight: "Búsqueda y análisis con IA en documentos y presentaciones financieras" },
+      { category: "Finanzas", name: "Kavout", url: "https://kavout.com", company: "Kavout", free: false, paid: true, highlight: "Selección de acciones y señales de inversión con IA" },
+      { category: "Finanzas", name: "Ocrolus", url: "https://ocrolus.com", company: "Ocrolus", free: false, paid: true, highlight: "Análisis de documentos con IA para préstamos, banca y cumplimiento normativo" },
+
+      // LEGAL
+      { category: "Legal", name: "Harvey", url: "https://harvey.ai", company: "Harvey", free: false, paid: true, highlight: "IA para abogados — contratos, investigación y flujos de trabajo legales" },
+      { category: "Legal", name: "Casetext", url: "https://casetext.com", company: "Thomson Reuters", free: false, paid: true, highlight: "Investigación legal con IA y redacción de escritos" },
+      { category: "Legal", name: "Ironclad", url: "https://ironcladapp.com", company: "Ironclad", free: false, paid: true, highlight: "Gestión del ciclo de vida de contratos con IA — redacción, negociación y seguimiento" },
+      { category: "Legal", name: "Luminance", url: "https://luminance.com", company: "Luminance", free: false, paid: true, highlight: "IA para revisión de documentos legales y diligencia debida" },
+      { category: "Legal", name: "Spellbook", url: "https://spellbook.legal", company: "Rally", free: false, paid: true, highlight: "Asistente de redacción de contratos con IA integrado en Microsoft Word" },
+      { category: "Legal", name: "Lexis+ AI", url: "https://lexisnexis.com", company: "LexisNexis", free: false, paid: true, highlight: "Investigación legal con IA en toda la base de datos de LexisNexis" },
+      { category: "Legal", name: "CoCounsel", url: "https://legal.thomsonreuters.com/en/products/cocounsel", company: "Thomson Reuters", free: false, paid: true, highlight: "Asistente legal con IA integrado en Westlaw para investigación y redacción" },
+      { category: "Legal", name: "Relativity", url: "https://relativity.com", company: "Relativity", free: false, paid: true, highlight: "e-discovery con IA y revisión de documentos de litigios a escala" },
+
+      // MARKETING Y MODA
+      { category: "Marketing y Moda", name: "Jasper", url: "https://jasper.ai", company: "Jasper", free: false, paid: true, highlight: "Textos de marketing y contenido a escala" },
+      { category: "Marketing y Moda", name: "AdCreative.ai", url: "https://adcreative.ai", company: "AdCreative", free: true, paid: true, highlight: "Creatividades publicitarias generadas con IA que convierten" },
+      { category: "Marketing y Moda", name: "Vue.ai", url: "https://vue.ai", company: "Vue.ai", free: false, paid: true, highlight: "Estilismo con IA, etiquetado de productos y personalización para moda" },
+      { category: "Marketing y Moda", name: "Heuritech", url: "https://heuritech.com", company: "Heuritech", free: false, paid: true, highlight: "Predicción de tendencias de moda mediante análisis de redes sociales con IA" },
+      { category: "Marketing y Moda", name: "Stylitics", url: "https://stylitics.com", company: "Stylitics", free: false, paid: true, highlight: "Combinación de outfits y productos con IA para comercio electrónico" },
+
+      // DATOS Y ANÁLISIS
+      { category: "Datos y Análisis", name: "Palantir", url: "https://palantir.com", company: "Palantir", free: false, paid: true, highlight: "Análisis de datos con IA para toma de decisiones en empresas y gobiernos" },
+      { category: "Datos y Análisis", name: "Databricks", url: "https://databricks.com", company: "Databricks", free: false, paid: true, highlight: "Plataforma unificada de datos e IA para construir y escalar modelos de ML" },
+      { category: "Datos y Análisis", name: "Snowflake", url: "https://snowflake.com", company: "Snowflake", free: false, paid: true, highlight: "Plataforma de datos en la nube con capacidades integradas de IA y ML" },
+      { category: "Datos y Análisis", name: "DataRobot", url: "https://datarobot.com", company: "DataRobot", free: false, paid: true, highlight: "Machine learning automatizado para analistas de negocios y equipos de datos" },
+      { category: "Datos y Análisis", name: "C3.ai", url: "https://c3.ai", company: "C3.ai", free: false, paid: true, highlight: "Aplicaciones empresariales de IA para análisis predictivo y operaciones" },
+      { category: "Datos y Análisis", name: "ThoughtSpot", url: "https://thoughtspot.com", company: "ThoughtSpot", free: false, paid: true, highlight: "Búsqueda y análisis con IA — consulta tus datos en lenguaje natural" },
+      { category: "Datos y Análisis", name: "Alteryx", url: "https://alteryx.com", company: "Alteryx", free: false, paid: true, highlight: "Automatización de preparación de datos, combinación y análisis predictivo sin código" },
+
+      { category: "Videojuegos", name: "Inworld AI", url: "https://inworld.ai", company: "Inworld", free: true, paid: true, highlight: "NPCs con IA con memoria, personalidad y diálogo dinámico" },
+      { category: "Videojuegos", name: "Nvidia ACE", url: "https://nvidia.com/en-us/geforce/news/nvidia-ace-for-games", company: "Nvidia", free: false, paid: true, highlight: "Voz y animación con IA en tiempo real para personajes de videojuegos" },
+      { category: "Videojuegos", name: "Scenario", url: "https://scenario.com", company: "Scenario", free: true, paid: true, highlight: "Generación de assets para videojuegos — personajes, entornos y texturas" },
+      { category: "Videojuegos", name: "Ludo.ai", url: "https://ludo.ai", company: "Ludo", free: true, paid: true, highlight: "Ideación de juegos, investigación de mercado y generación de arte conceptual" },
+      { category: "Videojuegos", name: "Modl.ai", url: "https://modl.ai", company: "Modl", free: false, paid: true, highlight: "Pruebas de juego con IA y control de calidad automatizado para estudios" },
+
+      { category: "Salud y Ciencia", name: "AlphaFold", url: "https://deepmind.google/technologies/alphafold", company: "Google DeepMind", free: true, paid: false, highlight: "Predice estructuras de proteínas — transformó la biología y el descubrimiento de fármacos" },
+      { category: "Salud y Ciencia", name: "Tempus", url: "https://tempus.com", company: "Tempus", free: false, paid: true, highlight: "Medicina de precisión con IA y análisis de datos clínicos" },
+      { category: "Salud y Ciencia", name: "PathAI", url: "https://pathai.com", company: "PathAI", free: false, paid: true, highlight: "Patología con IA — analiza muestras de tejido para detectar cáncer" },
+      { category: "Salud y Ciencia", name: "Nabla", url: "https://nabla.com", company: "Nabla", free: false, paid: true, highlight: "Documentación clínica con IA — notas de visita en tiempo real desde la conversación" },
+      { category: "Salud y Ciencia", name: "Recursion", url: "https://recursion.com", company: "Recursion", free: false, paid: true, highlight: "Descubrimiento de fármacos con IA usando imágenes biológicas a escala" },
+      { category: "Salud y Ciencia", name: "Suki AI", url: "https://suki.ai", company: "Suki", free: false, paid: true, highlight: "Asistente de IA por voz para documentación clínica" },
+
+      { category: "Sistemas Autónomos", name: "Waymo", url: "https://waymo.com", company: "Alphabet", free: false, paid: true, highlight: "Servicio de robotaxi completamente autónomo operando en varias ciudades de EE.UU." },
+      { category: "Sistemas Autónomos", name: "Tesla Autopilot", url: "https://tesla.com/autopilot", company: "Tesla", free: false, paid: true, highlight: "IA de conducción autónoma total integrada en vehículos Tesla" },
+      { category: "Sistemas Autónomos", name: "Figure", url: "https://figure.ai", company: "Figure AI", free: false, paid: true, highlight: "Robot humanoide de propósito general impulsado por IA" },
+      { category: "Sistemas Autónomos", name: "Boston Dynamics", url: "https://bostondynamics.com", company: "Boston Dynamics", free: false, paid: true, highlight: "Plataformas robóticas avanzadas para uso industrial y comercial" },
+      { category: "Sistemas Autónomos", name: "Shield AI", url: "https://shield.ai", company: "Shield AI", free: false, paid: true, highlight: "Piloto de IA para drones militares y de defensa autónomos" },
+
+      { category: "Búsqueda y Descubrimiento", name: "Perplexity", url: "https://perplexity.ai", company: "Perplexity AI", free: true, paid: true, highlight: "Motor de búsqueda con IA y respuestas citadas en tiempo real" },
+      { category: "Búsqueda y Descubrimiento", name: "Google AI Overviews", url: "https://google.com", company: "Google", free: true, paid: false, highlight: "Resúmenes generados por IA en los resultados de búsqueda de Google" },
+      { category: "Búsqueda y Descubrimiento", name: "You.com", url: "https://you.com", company: "You.com", free: true, paid: true, highlight: "Búsqueda con IA personalizable con apps y modos" },
+      { category: "Búsqueda y Descubrimiento", name: "Exa", url: "https://exa.ai", company: "Exa", free: false, paid: true, highlight: "API de búsqueda web semántica creada para aplicaciones de IA" },
+      { category: "Búsqueda y Descubrimiento", name: "Bing AI", url: "https://bing.com", company: "Microsoft", free: true, paid: false, highlight: "Búsqueda impulsada por GPT-4 integrada en Bing" },
+
+      { category: "Seguridad y Fraude", name: "Darktrace", url: "https://darktrace.com", company: "Darktrace", free: false, paid: true, highlight: "IA de autoaprendizaje que detecta y responde a ciberamenazas en tiempo real" },
+      { category: "Seguridad y Fraude", name: "CrowdStrike", url: "https://crowdstrike.com", company: "CrowdStrike", free: false, paid: true, highlight: "Protección de endpoints nativa en IA e inteligencia de amenazas" },
+      { category: "Seguridad y Fraude", name: "SentinelOne", url: "https://sentinelone.com", company: "SentinelOne", free: false, paid: true, highlight: "Plataforma de ciberseguridad autónoma impulsada por IA" },
+      { category: "Seguridad y Fraude", name: "Sift", url: "https://sift.com", company: "Sift", free: false, paid: true, highlight: "Detección de fraude con IA para pagos y toma de cuentas" },
+      { category: "Seguridad y Fraude", name: "Socure", url: "https://socure.com", company: "Socure", free: false, paid: true, highlight: "Verificación de identidad con IA y prevención de fraude en la apertura de cuentas" },
+
+      { category: "Traducción", name: "DeepL", url: "https://deepl.com", company: "DeepL", free: true, paid: true, highlight: "Traducción con IA de mayor calidad — preferida por profesionales" },
+      { category: "Traducción", name: "Google Translate", url: "https://translate.google.com", company: "Google", free: true, paid: false, highlight: "Traducción instantánea en más de 130 idiomas" },
+      { category: "Traducción", name: "Whisper", url: "https://openai.com/research/whisper", company: "OpenAI", free: true, paid: false, highlight: "Reconocimiento de voz y transcripción de código abierto en múltiples idiomas" },
+      { category: "Traducción", name: "Khanmigo", url: "https://khanacademy.org/khan-labs", company: "Khan Academy", free: true, paid: true, highlight: "Tutor de IA con soporte multilingüe para estudiantes de todo el mundo" },
+      { category: "Traducción", name: "Translated", url: "https://translated.com", company: "Translated", free: false, paid: true, highlight: "Traducción humana asistida por IA para localización empresarial" },
+      { category: "Traducción", name: "Eternity", url: "https://www.eternity.giving", company: "Eternity", free: false, paid: true, highlight: "Preservación de memoriales y legados con IA en múltiples idiomas" },
+    ];
+
+    const categoryMeta = {
+      "Texto y Chat":            { icon: "💬", color: "#6C63FF", light: "#F0EEFF" },
+      "Imagen":                  { icon: "🎨", color: "#F59E0B", light: "#FFFBEB" },
+      "Video":                   { icon: "🎬", color: "#EF4444", light: "#FFF1F1" },
+      "Audio y Música":          { icon: "🎵", color: "#10B981", light: "#ECFDF5" },
+      "Programación":            { icon: "💻", color: "#3B82F6", light: "#EFF6FF" },
+      "Productividad":           { icon: "⚡", color: "#8B5CF6", light: "#F5F3FF" },
+      "Finanzas":                { icon: "🏦", color: "#0EA5E9", light: "#F0F9FF" },
+      "Legal":                   { icon: "⚖️", color: "#64748B", light: "#F8FAFC" },
+      "Marketing y Moda":        { icon: "👗", color: "#F97316", light: "#FFF7ED" },
+      "Datos y Análisis":        { icon: "📊", color: "#14B8A6", light: "#F0FDFA" },
+      "Videojuegos":             { icon: "🎮", color: "#7C3AED", light: "#F5F3FF" },
+      "Salud y Ciencia":         { icon: "🏥", color: "#059669", light: "#ECFDF5" },
+      "Sistemas Autónomos":      { icon: "🚗", color: "#DC2626", light: "#FFF1F1" },
+      "Búsqueda y Descubrimiento": { icon: "🔍", color: "#2563EB", light: "#EFF6FF" },
+      "Seguridad y Fraude":      { icon: "🛡️", color: "#475569", light: "#F8FAFC" },
+      "Traducción":              { icon: "🌍", color: "#16A34A", light: "#F0FDF4" },
+    };
+
+    const categories = Object.keys(categoryMeta);
+
+    function App() {
+      const [activeCategory, setActiveCategory] = useState("Todas");
+      const [search, setSearch] = useState("");
+
+      const filtered = platforms.filter(p => {
+        const matchCat = activeCategory === "Todas" || p.category === activeCategory;
+        const matchSearch = search === "" ||
+          p.name.toLowerCase().includes(search.toLowerCase()) ||
+          p.company.toLowerCase().includes(search.toLowerCase()) ||
+          p.highlight.toLowerCase().includes(search.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      const grouped = categories.reduce((acc, cat) => {
+        const items = filtered.filter(p => p.category === cat);
+        if (items.length) acc[cat] = items;
+        return acc;
+      }, {});
+
+      return (
+        <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", background: "#0F0F1A", minHeight: "100vh", color: "#E8E8F0", padding: "32px 24px" }}>
+          <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+
+            {/* Header */}
+            <div style={{ marginBottom: 6 }}>
+              <span style={{ fontSize: 11, letterSpacing: 4, color: "#6C63FF", textTransform: "uppercase", fontFamily: "monospace" }}>
+                Guía de Referencia
+              </span>
+            </div>
+            <h1 style={{ margin: "0 0 6px", fontSize: "clamp(26px, 4vw, 40px)", fontWeight: "normal", letterSpacing: -1, color: "#FFFFFF" }}>
+              Principales Plataformas de IA en 16 Industrias
+            </h1>
+            <p style={{ margin: "0 0 4px", color: "#7777AA", fontSize: 14, fontStyle: "italic" }}>
+              A partir de abril de 2026, el panorama cambia a diario
+            </p>
+            <p style={{ margin: "0 0 28px", color: "#555577", fontSize: 12, fontStyle: "italic" }}>
+              No es una lista exhaustiva
+            </p>
+
+            {/* Search */}
+            <div style={{ position: "relative", marginBottom: 20 }}>
+              <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", fontSize: 15 }}>🔍</span>
+              <input
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                placeholder="Buscar plataformas, empresas o casos de uso..."
+                style={{ width: "100%", padding: "11px 16px 11px 42px", background: "#1A1A2E", border: "1px solid #2D2D4E", borderRadius: 10, color: "#E8E8F0", fontSize: 14, fontFamily: "inherit" }}
+              />
+            </div>
+
+            {/* Category filters */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 28 }}>
+              {["Todas", ...categories].map(cat => {
+                const isActive = activeCategory === cat;
+                const meta = categoryMeta[cat];
+                return (
+                  <button key={cat} className="pill-btn"
+                    onClick={() => setActiveCategory(cat)}
+                    style={{ padding: "7px 16px", borderRadius: 20, fontSize: 13, background: isActive ? (meta ? meta.color : "#6C63FF") : "#1A1A2E", color: isActive ? "#fff" : "#9999BB", border: `1px solid ${isActive ? "transparent" : "#2D2D4E"}`, fontWeight: isActive ? 600 : 400 }}>
+                    {meta ? `${meta.icon} ${cat}` : "✦ Todas"}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ fontSize: 11, color: "#55557A", marginBottom: 16, fontFamily: "monospace" }}>
+              Mostrando {filtered.length} de {platforms.length} plataformas
+            </div>
+
+            {/* Tables */}
+            {Object.entries(grouped).map(([cat, items]) => {
+              const meta = categoryMeta[cat];
+              return (
+                <div key={cat} style={{ marginBottom: 36 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                    <span style={{ fontSize: 20 }}>{meta.icon}</span>
+                    <h2 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: meta.color, letterSpacing: 0.5 }}>{cat}</h2>
+                    <div style={{ flex: 1, height: 1, background: `linear-gradient(to right, ${meta.color}44, transparent)` }} />
+                    <span style={{ fontSize: 11, color: "#55557A", fontFamily: "monospace" }}>{items.length} plataformas</span>
+                  </div>
+
+                  <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #2D2D4E" }}>
+                    {/* Column headers */}
+                    <div className="table-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1.2fr 2.6fr 0.5fr 0.5fr", background: "#13132A", padding: "9px 16px", borderBottom: "1px solid #2D2D4E", fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "#55557A", fontFamily: "monospace", gap: 12 }}>
+                      <div>Plataforma</div>
+                      <div>Empresa</div>
+                      <div>Ideal Para</div>
+                      <div style={{ textAlign: "center" }}>Gratis</div>
+                      <div style={{ textAlign: "center" }}>Pago</div>
+                    </div>
+
+                    {items.map((p, i) => (
+                      <div key={p.name} className="row-hover table-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1.2fr 2.6fr 0.5fr 0.5fr", padding: "11px 16px", gap: 12, alignItems: "center", background: i % 2 === 0 ? "#0F0F1A" : "#111122", borderBottom: i < items.length - 1 ? "1px solid #1E1E35" : "none", transition: "background 0.15s" }}>
+                        <div style={{ fontWeight: 600, fontSize: 14 }}>
+                          {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: "#FFFFFF", textDecoration: "none", borderBottom: "1px solid rgba(255,255,255,0.3)" }}>{p.name}</a> : <span style={{ color: "#FFFFFF" }}>{p.name}</span>}
+                        </div>
+                        <div style={{ fontSize: 13, color: "#8888AA" }}>{p.company}</div>
+                        <div style={{ fontSize: 13, color: "#AAAACC", lineHeight: 1.4 }}>{p.highlight}</div>
+                        <div style={{ textAlign: "center", fontSize: 15, color: p.free ? "#10B981" : "#444466" }}>{p.free ? "✓" : "—"}</div>
+                        <div style={{ textAlign: "center", fontSize: 15, color: p.paid ? "#6C63FF" : "#444466" }}>{p.paid ? "✓" : "—"}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+
+            {filtered.length === 0 && (
+              <div style={{ textAlign: "center", padding: "60px 0", color: "#55557A", fontSize: 16 }}>
+                Ninguna plataforma coincide con tu búsqueda.
+              </div>
+            )}
+
+            <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid #2D2D4E", textAlign: "center", fontSize: 12, color: "#44445A", fontStyle: "italic" }}>
+              El panorama de la IA cambia semanalmente. Esta guía cubre las plataformas más utilizadas a partir de abril de 2026.
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
