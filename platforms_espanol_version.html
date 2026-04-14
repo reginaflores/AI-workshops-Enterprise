@@ -9,14 +9,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0F0F1A; color: #E8E8F0; font-family: Georgia, 'Times New Roman', serif; }
+    body { background: #F0F0FA; color: #1A1A30; font-family: Georgia, 'Times New Roman', serif; }
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #1a1a2e; }
+    ::-webkit-scrollbar-track { background: #DDDDEF; }
     ::-webkit-scrollbar-thumb { background: #6C63FF; border-radius: 3px; }
     .pill-btn { cursor: pointer; border: none; transition: all 0.2s; font-family: inherit; }
     .pill-btn:hover { transform: translateY(-1px); opacity: 0.9; }
     .row-hover:hover { background: rgba(108,99,255,0.08) !important; }
-    input::placeholder { color: #555570; }
+    input::placeholder { color: #9999BB; }
     input { outline: none; }
     @media (max-width: 600px) {
       .table-grid { grid-template-columns: 1.2fr 1fr 2fr 0.4fr 0.4fr !important; }
@@ -203,7 +203,7 @@
       }, {});
 
       return (
-        <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", background: "#0F0F1A", minHeight: "100vh", color: "#E8E8F0", padding: "32px 24px" }}>
+        <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", background: "#F0F0FA", minHeight: "100vh", color: "#1A1A30", padding: "32px 24px" }}>
           <div style={{ maxWidth: 1000, margin: "0 auto" }}>
 
             {/* Header */}
@@ -212,13 +212,13 @@
                 Guía de Referencia
               </span>
             </div>
-            <h1 style={{ margin: "0 0 6px", fontSize: "clamp(26px, 4vw, 40px)", fontWeight: "normal", letterSpacing: -1, color: "#FFFFFF" }}>
+            <h1 style={{ margin: "0 0 6px", fontSize: "clamp(26px, 4vw, 40px)", fontWeight: "normal", letterSpacing: -1, color: "#0F0F1A" }}>
               Principales Plataformas de IA en 16 Industrias
             </h1>
-            <p style={{ margin: "0 0 4px", color: "#7777AA", fontSize: 14, fontStyle: "italic" }}>
+            <p style={{ margin: "0 0 4px", color: "#5555AA", fontSize: 14, fontStyle: "italic" }}>
               A partir de abril de 2026, el panorama cambia a diario
             </p>
-            <p style={{ margin: "0 0 28px", color: "#555577", fontSize: 12, fontStyle: "italic" }}>
+            <p style={{ margin: "0 0 28px", color: "#888899", fontSize: 12, fontStyle: "italic" }}>
               No es una lista exhaustiva
             </p>
 
@@ -229,7 +229,7 @@
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Buscar plataformas, empresas o casos de uso..."
-                style={{ width: "100%", padding: "11px 16px 11px 42px", background: "#1A1A2E", border: "1px solid #2D2D4E", borderRadius: 10, color: "#E8E8F0", fontSize: 14, fontFamily: "inherit" }}
+                style={{ width: "100%", padding: "11px 16px 11px 42px", background: "#FFFFFF", border: "1px solid #CCCCDD", borderRadius: 10, color: "#1A1A30", fontSize: 14, fontFamily: "inherit" }}
               />
             </div>
 
@@ -241,14 +241,14 @@
                 return (
                   <button key={cat} className="pill-btn"
                     onClick={() => setActiveCategory(cat)}
-                    style={{ padding: "7px 16px", borderRadius: 20, fontSize: 13, background: isActive ? (meta ? meta.color : "#6C63FF") : "#1A1A2E", color: isActive ? "#fff" : "#9999BB", border: `1px solid ${isActive ? "transparent" : "#2D2D4E"}`, fontWeight: isActive ? 600 : 400 }}>
+                    style={{ padding: "7px 16px", borderRadius: 20, fontSize: 13, background: isActive ? (meta ? meta.color : "#6C63FF") : "#FFFFFF", color: isActive ? "#fff" : "#555577", border: `1px solid ${isActive ? "transparent" : "#CCCCDD"}`, fontWeight: isActive ? 600 : 400 }}>
                     {meta ? `${meta.icon} ${cat}` : "✦ Todas"}
                   </button>
                 );
               })}
             </div>
 
-            <div style={{ fontSize: 11, color: "#55557A", marginBottom: 16, fontFamily: "monospace" }}>
+            <div style={{ fontSize: 11, color: "#888899", marginBottom: 16, fontFamily: "monospace" }}>
               Mostrando {filtered.length} de {platforms.length} plataformas
             </div>
 
@@ -261,12 +261,12 @@
                     <span style={{ fontSize: 20 }}>{meta.icon}</span>
                     <h2 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: meta.color, letterSpacing: 0.5 }}>{cat}</h2>
                     <div style={{ flex: 1, height: 1, background: `linear-gradient(to right, ${meta.color}44, transparent)` }} />
-                    <span style={{ fontSize: 11, color: "#55557A", fontFamily: "monospace" }}>{items.length} plataformas</span>
+                    <span style={{ fontSize: 11, color: "#888899", fontFamily: "monospace" }}>{items.length} plataformas</span>
                   </div>
 
-                  <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #2D2D4E" }}>
+                  <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #CCCCDD" }}>
                     {/* Column headers */}
-                    <div className="table-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1.2fr 2.6fr 0.5fr 0.5fr", background: "#13132A", padding: "9px 16px", borderBottom: "1px solid #2D2D4E", fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "#55557A", fontFamily: "monospace", gap: 12 }}>
+                    <div className="table-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1.2fr 2.6fr 0.5fr 0.5fr", background: "#E2E2F0", padding: "9px 16px", borderBottom: "1px solid #CCCCDD", fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "#666688", fontFamily: "monospace", gap: 12 }}>
                       <div>Plataforma</div>
                       <div>Empresa</div>
                       <div>Ideal Para</div>
@@ -275,14 +275,14 @@
                     </div>
 
                     {items.map((p, i) => (
-                      <div key={p.name} className="row-hover table-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1.2fr 2.6fr 0.5fr 0.5fr", padding: "11px 16px", gap: 12, alignItems: "center", background: i % 2 === 0 ? "#0F0F1A" : "#111122", borderBottom: i < items.length - 1 ? "1px solid #1E1E35" : "none", transition: "background 0.15s" }}>
+                      <div key={p.name} className="row-hover table-grid" style={{ display: "grid", gridTemplateColumns: "1.4fr 1.2fr 2.6fr 0.5fr 0.5fr", padding: "11px 16px", gap: 12, alignItems: "center", background: i % 2 === 0 ? "#F8F8FF" : "#EDEDF8", borderBottom: i < items.length - 1 ? "1px solid #DDDDE8" : "none", transition: "background 0.15s" }}>
                         <div style={{ fontWeight: 600, fontSize: 14 }}>
-                          {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: "#FFFFFF", textDecoration: "none", borderBottom: "1px solid rgba(255,255,255,0.3)" }}>{p.name}</a> : <span style={{ color: "#FFFFFF" }}>{p.name}</span>}
+                          {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ color: "#1A1A30", textDecoration: "none", borderBottom: "1px solid rgba(26,26,48,0.3)" }}>{p.name}</a> : <span style={{ color: "#1A1A30" }}>{p.name}</span>}
                         </div>
-                        <div style={{ fontSize: 13, color: "#8888AA" }}>{p.company}</div>
-                        <div style={{ fontSize: 13, color: "#AAAACC", lineHeight: 1.4 }}>{p.highlight}</div>
-                        <div style={{ textAlign: "center", fontSize: 15, color: p.free ? "#10B981" : "#444466" }}>{p.free ? "✓" : "—"}</div>
-                        <div style={{ textAlign: "center", fontSize: 15, color: p.paid ? "#6C63FF" : "#444466" }}>{p.paid ? "✓" : "—"}</div>
+                        <div style={{ fontSize: 13, color: "#555577" }}>{p.company}</div>
+                        <div style={{ fontSize: 13, color: "#333355", lineHeight: 1.4 }}>{p.highlight}</div>
+                        <div style={{ textAlign: "center", fontSize: 15, color: p.free ? "#059669" : "#BBBBCC" }}>{p.free ? "✓" : "—"}</div>
+                        <div style={{ textAlign: "center", fontSize: 15, color: p.paid ? "#6C63FF" : "#BBBBCC" }}>{p.paid ? "✓" : "—"}</div>
                       </div>
                     ))}
                   </div>
@@ -291,12 +291,12 @@
             })}
 
             {filtered.length === 0 && (
-              <div style={{ textAlign: "center", padding: "60px 0", color: "#55557A", fontSize: 16 }}>
+              <div style={{ textAlign: "center", padding: "60px 0", color: "#888899", fontSize: 16 }}>
                 Ninguna plataforma coincide con tu búsqueda.
               </div>
             )}
 
-            <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid #2D2D4E", textAlign: "center", fontSize: 12, color: "#44445A", fontStyle: "italic" }}>
+            <div style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid #CCCCDD", textAlign: "center", fontSize: 12, color: "#888899", fontStyle: "italic" }}>
               El panorama de la IA cambia semanalmente. Esta guía cubre las plataformas más utilizadas a partir de abril de 2026.
             </div>
           </div>
