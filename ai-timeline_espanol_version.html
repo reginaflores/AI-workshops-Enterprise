@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Revolución de la IA — Historia Completa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06060c;--surface:#0e0e18;--surface2:#161624;--border:#222236;
+  --text:#e8e8f0;--text-dim:#7a7a96;
+  --anthropic:#d4a574;--openai:#10a37f;--google:#4285f4;--meta:#0668E1;
+  --deepseek:#5b6ee1;--openclaw:#ff6b35;--other:#a78bfa;--academic:#6ee7b7;--ibm:#e05d44;
+}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+
+/* ── PARALLAX LAYERS ─────────────────── */
+.parallax-space{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star-layer{position:absolute;inset:0}
+.star-layer canvas{width:100%;height:100%}
+.nebula{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:0;transition:opacity 1.5s}
+#nebula1{background:radial-gradient(circle,rgba(167,139,250,0.08),transparent 70%);top:20%;left:-10%}
+#nebula2{background:radial-gradient(circle,rgba(212,165,116,0.1),transparent 70%);top:10%;right:-10%}
+#nebula3{background:radial-gradient(circle,rgba(16,163,127,0.08),transparent 70%);top:40%;left:30%}
+
+.grid-overlay{position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:0;transition:opacity 0.8s}
+
+.speed-lines{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 0.3s}
+.speed-line{position:absolute;height:1px;left:10%;right:10%;
+  background:linear-gradient(90deg,transparent,rgba(167,139,250,0.12),rgba(212,165,116,0.12),transparent)}
+
+/* ── SCROLL PROGRESS BAR ─────────────── */
+.progress-track{position:fixed;right:16px;top:50%;transform:translateY(-50%);width:3px;height:40vh;background:rgba(255,255,255,0.06);border-radius:2px;z-index:100}
+.progress-fill{position:absolute;bottom:0;left:0;width:100%;border-radius:2px;background:linear-gradient(to top,var(--academic),var(--google),var(--anthropic));transition:height 0.1s}
+.progress-year{position:fixed;right:28px;top:50%;transform:translateY(-50%);font-size:0.7rem;font-weight:700;color:var(--text-dim);z-index:100;writing-mode:vertical-rl;letter-spacing:0.1em}
+
+/* ── HEADER ──── */
+.top-header{position:relative;z-index:10;text-align:center;padding:80px 20px 60px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.top-header h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.05;
+  background:linear-gradient(135deg,#fff 0%,#a78bfa 40%,#d4a574 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.top-header p{color:var(--text-dim);font-size:1.1rem;font-weight:300;max-width:500px}
+.top-header .arrow-down{margin-top:40px;opacity:0.3;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ── FILTER BAR ──────────────────────── */
+.filters{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:12px 20px;background:rgba(6,6,12,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.filter-btn{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-dim);font-family:inherit;font-size:0.74rem;font-weight:500;cursor:pointer;transition:all 0.25s;white-space:nowrap}
+.filter-btn:hover{border-color:#555;color:var(--text)}
+.filter-btn.active{color:#fff}
+.filter-btn.active[data-filter="all"]{background:var(--surface2);border-color:#555}
+.filter-btn.active[data-filter="anthropic"]{background:var(--anthropic);border-color:var(--anthropic);color:#111}
+.filter-btn.active[data-filter="openai"]{background:var(--openai);border-color:var(--openai)}
+.filter-btn.active[data-filter="google"]{background:var(--google);border-color:var(--google)}
+.filter-btn.active[data-filter="meta"]{background:var(--meta);border-color:var(--meta)}
+.filter-btn.active[data-filter="deepseek"]{background:var(--deepseek);border-color:var(--deepseek)}
+.filter-btn.active[data-filter="openclaw"]{background:var(--openclaw);border-color:var(--openclaw)}
+.filter-btn.active[data-filter="other"]{background:var(--other);border-color:var(--other)}
+.filter-btn.active[data-filter="academic"]{background:var(--academic);border-color:var(--academic);color:#111}
+.filter-btn.active[data-filter="ibm"]{background:var(--ibm);border-color:var(--ibm)}
+
+/* ── TIMELINE SPINE ──────────────────── */
+.timeline{position:relative;z-index:10;max-width:1000px;margin:0 auto;padding:0 20px 100vh}
+
+.spine{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);
+  background:linear-gradient(to top,rgba(110,231,183,0.4),rgba(66,133,244,0.4) 40%,rgba(212,165,116,0.5) 80%,rgba(167,139,250,0.3))}
+
+/* ── ERA DIVIDERS ────────────────────── */
+.era-divider{position:relative;z-index:5;text-align:center;padding:80px 0 40px;clear:both}
+.era-divider .era-tag{display:inline-block;padding:8px 24px;border-radius:24px;border:1px solid var(--border);background:var(--bg);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim)}
+.era-divider .era-year-range{display:block;font-size:0.6rem;color:rgba(255,255,255,0.25);margin-top:4px;letter-spacing:0.1em}
+
+/* ── EVENT NODES ─────────────────────── */
+.event{position:relative;width:46%;margin-bottom:0;padding-bottom:12px;opacity:0;transform:translateY(40px);transition:opacity 0.6s ease,transform 0.6s ease}
+.event.visible{opacity:1;transform:translateY(0)}
+.event.left{float:left;clear:left;text-align:right;padding-right:40px}
+.event.right{float:right;clear:right;text-align:left;padding-left:40px}
+.event.hidden-filter{display:none}
+
+.event .connector{position:absolute;top:20px;width:30px;height:2px}
+.event.left .connector{right:0}
+.event.right .connector{left:0}
+
+.event .node{position:absolute;top:14px;width:16px;height:16px;border-radius:50%;z-index:10;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer}
+.event.left .node{right:-38px}
+.event.right .node{left:-38px}
+.event:hover .node{transform:scale(1.6)}
+
+.event .node-date{position:absolute;top:26px;font-size:0.55rem;font-weight:600;color:var(--text-dim);line-height:1.35;z-index:5}
+.event.left .node-date{right:2px;text-align:right}
+.event.right .node-date{left:2px;text-align:left}
+
+.event-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;display:inline-block;max-width:100%;text-align:left}
+.event-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0}
+.event-card:hover{transform:translateY(-3px);border-color:#444}
+
+.event-title{font-size:0.9rem;font-weight:700;line-height:1.3;margin-bottom:4px}
+.event-desc{font-size:0.76rem;color:var(--text-dim);line-height:1.55;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.company-badge{display:inline-block;font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;padding:2px 8px;border-radius:8px;border:1px solid}
+.click-hint{float:right;font-size:0.65rem;color:var(--text-dim);opacity:0;transition:opacity 0.2s;margin-top:2px}
+.event-card:hover .click-hint{opacity:1}
+
+.ev-anthropic .event-card::before{background:var(--anthropic)}.ev-anthropic .event-card:hover{box-shadow:0 8px 30px rgba(212,165,116,0.2)}.ev-anthropic .company-badge{color:var(--anthropic);border-color:var(--anthropic)}.ev-anthropic .node{background:var(--anthropic);box-shadow:0 0 12px rgba(212,165,116,0.4)}.ev-anthropic .connector{background:rgba(212,165,116,0.3)}
+.ev-openai .event-card::before{background:var(--openai)}.ev-openai .event-card:hover{box-shadow:0 8px 30px rgba(16,163,127,0.2)}.ev-openai .company-badge{color:var(--openai);border-color:var(--openai)}.ev-openai .node{background:var(--openai);box-shadow:0 0 12px rgba(16,163,127,0.4)}.ev-openai .connector{background:rgba(16,163,127,0.3)}
+.ev-google .event-card::before{background:var(--google)}.ev-google .event-card:hover{box-shadow:0 8px 30px rgba(66,133,244,0.2)}.ev-google .company-badge{color:var(--google);border-color:var(--google)}.ev-google .node{background:var(--google);box-shadow:0 0 12px rgba(66,133,244,0.4)}.ev-google .connector{background:rgba(66,133,244,0.3)}
+.ev-meta .event-card::before{background:var(--meta)}.ev-meta .event-card:hover{box-shadow:0 8px 30px rgba(6,104,225,0.2)}.ev-meta .company-badge{color:var(--meta);border-color:var(--meta)}.ev-meta .node{background:var(--meta);box-shadow:0 0 12px rgba(6,104,225,0.4)}.ev-meta .connector{background:rgba(6,104,225,0.3)}
+.ev-deepseek .event-card::before{background:var(--deepseek)}.ev-deepseek .event-card:hover{box-shadow:0 8px 30px rgba(91,110,225,0.2)}.ev-deepseek .company-badge{color:var(--deepseek);border-color:var(--deepseek)}.ev-deepseek .node{background:var(--deepseek);box-shadow:0 0 12px rgba(91,110,225,0.4)}.ev-deepseek .connector{background:rgba(91,110,225,0.3)}
+.ev-openclaw .event-card::before{background:var(--openclaw)}.ev-openclaw .event-card:hover{box-shadow:0 8px 30px rgba(255,107,53,0.2)}.ev-openclaw .company-badge{color:var(--openclaw);border-color:var(--openclaw)}.ev-openclaw .node{background:var(--openclaw);box-shadow:0 0 12px rgba(255,107,53,0.4)}.ev-openclaw .connector{background:rgba(255,107,53,0.3)}
+.ev-other .event-card::before{background:var(--other)}.ev-other .event-card:hover{box-shadow:0 8px 30px rgba(167,139,250,0.2)}.ev-other .company-badge{color:var(--other);border-color:var(--other)}.ev-other .node{background:var(--other);box-shadow:0 0 12px rgba(167,139,250,0.4)}.ev-other .connector{background:rgba(167,139,250,0.3)}
+.ev-academic .event-card::before{background:var(--academic)}.ev-academic .event-card:hover{box-shadow:0 8px 30px rgba(110,231,183,0.2)}.ev-academic .company-badge{color:var(--academic);border-color:var(--academic)}.ev-academic .node{background:var(--academic);box-shadow:0 0 12px rgba(110,231,183,0.4)}.ev-academic .connector{background:rgba(110,231,183,0.3)}
+.ev-ibm .event-card::before{background:var(--ibm)}.ev-ibm .event-card:hover{box-shadow:0 8px 30px rgba(224,93,68,0.2)}.ev-ibm .company-badge{color:var(--ibm);border-color:var(--ibm)}.ev-ibm .node{background:var(--ibm);box-shadow:0 0 12px rgba(224,93,68,0.4)}.ev-ibm .connector{background:rgba(224,93,68,0.3)}
+
+.event[data-era="sparse"]{margin-bottom:48px}
+.event[data-era="moderate"]{margin-bottom:28px}
+.event[data-era="dense"]{margin-bottom:10px}
+
+/* ── BOTTOM ANCHOR ─── */
+.time-origin{position:relative;z-index:10;text-align:center;padding:120px 20px 60px;clear:both}
+.time-origin h2{font-size:1.5rem;font-weight:300;color:var(--text-dim);margin-bottom:8px}
+.time-origin .year-big{font-size:5rem;font-weight:900;background:linear-gradient(135deg,var(--academic),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.time-origin .scroll-up{margin-top:24px;color:var(--text-dim);font-size:0.8rem;opacity:0.5;animation:bob 2s ease-in-out infinite}
+
+/* ── MODAL ────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(10px);z-index:1000;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;max-width:520px;width:100%;padding:28px;position:relative;animation:modalIn 0.25s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--text-dim);font-size:1.5rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:#fff}
+.modal h2{font-size:1.15rem;margin-bottom:4px}
+.modal .modal-date{color:var(--text-dim);font-size:0.8rem;margin-bottom:12px}
+.modal .modal-desc{color:var(--text-dim);line-height:1.65;font-size:0.88rem;margin-bottom:18px}
+.modal-link{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#d4a574);color:#111;font-weight:600;font-size:0.85rem;text-decoration:none;transition:opacity 0.2s}
+.modal-link:hover{opacity:0.85}
+.modal-link svg{width:14px;height:14px}
+
+/* ── CHART VIEW ────────────────────────── */
+.chart-overlay{display:none;position:fixed;inset:0;z-index:900;background:var(--bg);overflow-y:auto}
+.chart-overlay.open{display:block}
+.chart-container{max-width:800px;margin:0 auto;padding:60px 30px 80px;text-align:center}
+.chart-container h2{font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.chart-container .chart-subtitle{color:var(--text-dim);font-size:0.88rem;margin-bottom:24px}
+.chart-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+canvas#accelChart{width:100%!important;height:auto!important;max-height:360px}
+.stats-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px 24px;text-align:center;min-width:150px}
+.stat-card .num{font-size:1.6rem;font-weight:800}
+.stat-card .label{font-size:0.72rem;color:var(--text-dim);display:block;margin-top:2px}
+.chart-insight{margin-top:20px}
+.chart-insight .big-num{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#d4a574);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.chart-insight .insight-label{color:var(--text-dim);font-size:0.85rem;display:block;margin-top:2px}
+.chart-close{position:fixed;top:20px;right:24px;z-index:910;background:var(--surface2);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color 0.2s}
+.chart-close:hover{border-color:#555}
+
+.chart-toggle{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50;padding:8px 22px;border-radius:24px;border:1px solid var(--border);background:rgba(6,6,12,0.85);backdrop-filter:blur(12px);color:var(--text-dim);font-family:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:6px}
+.chart-toggle:hover{border-color:#555;color:var(--text)}
+.chart-toggle svg{width:16px;height:16px}
+
+.clearfix::after{content:'';display:table;clear:both}
+
+@media(max-width:700px){
+  .spine{left:24px}
+  .event,.event.left,.event.right{float:none;width:calc(100% - 60px);margin-left:60px;text-align:left;padding-left:0;padding-right:0}
+  .event.left .node,.event.right .node{left:-44px;right:auto}
+  .event.left .connector,.event.right .connector{left:-30px;right:auto}
+  .event.left .node-date,.event.right .node-date{left:-90px;right:auto;text-align:right}
+  .progress-track,.progress-year{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="parallax-space">
+  <div class="star-layer"><canvas id="stars1"></canvas></div>
+  <div class="star-layer" style="opacity:0.5"><canvas id="stars2"></canvas></div>
+</div>
+<div class="nebula" id="nebula1"></div>
+<div class="nebula" id="nebula2"></div>
+<div class="nebula" id="nebula3"></div>
+<div class="grid-overlay" id="grid-overlay"></div>
+<div class="speed-lines" id="speed-lines"></div>
+
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="progress-year" id="progress-year"></div>
+
+<div class="top-header" id="top-header">
+  <h1>La Historia<br>Completa de la IA</h1>
+  <p>Desplázate hacia abajo para comenzar en 1950 — y sube a través de 75 años de avances hasta el presente</p>
+  <div class="arrow-down"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div>
+  <a href="https://reginaflores.ai" target="_blank" rel="noopener" style="margin-top:24px;font-size:0.75rem;color:var(--text-dim);text-decoration:none;letter-spacing:0.08em;opacity:0.6;transition:opacity 0.3s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'">reginaflores.ai</a>
+</div>
+
+<nav class="filters" id="filters"></nav>
+
+<div class="timeline clearfix" id="timeline">
+  <div class="spine"></div>
+</div>
+
+<div class="time-origin" id="time-origin">
+  <h2>Donde todo comenzó</h2>
+  <div class="year-big">1950</div>
+  <div class="scroll-up">↑ desplázate hacia arriba para viajar en el tiempo ↑</div>
+</div>
+
+<button class="chart-toggle" id="chart-toggle" onclick="toggleChart()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 6-10"/></svg>
+  Gráfico de Aceleración
+</button>
+
+<div class="chart-overlay" id="chart-overlay">
+  <button class="chart-close" id="chart-close" onclick="toggleChart()">&times;</button>
+  <div class="chart-container">
+    <h2>El Ritmo se Acelera</h2>
+    <p class="chart-subtitle">Hitos principales de IA por año — la curva exponencial</p>
+    <div class="chart-box"><canvas id="accelChart"></canvas></div>
+    <div class="stats-row">
+      <div class="stat-card"><span class="num" style="color:var(--academic)" id="stat-decades">&mdash;</span><span class="label">Hitos 1950&ndash;2019 (69 años)</span></div>
+      <div class="stat-card"><span class="num" style="color:var(--anthropic)" id="stat-recent">&mdash;</span><span class="label">Hitos 2020&ndash;2026 (6 años)</span></div>
+    </div>
+    <div class="chart-insight">
+      <span class="big-num" id="stat-ratio">&mdash;</span>
+      <span class="insight-label">veces más hitos por año en los 2020s vs. todas las décadas anteriores</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">&times;</button>
+    <div id="modal-badge" style="margin-bottom:8px"></div>
+    <h2 id="modal-title"></h2>
+    <div class="modal-date" id="modal-date"></div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener">
+      Leer la historia completa
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+const events = [
+  // ── Años 50 ──
+  {date:"1950-10-01",title:"«Máquinas Computadoras e Inteligencia» de Turing",company:"academic",desc:"Alan Turing publica su artículo fundamental proponiendo el Juego de Imitación (la Prueba de Turing), preguntando: «¿Pueden pensar las máquinas?» Este trabajo fundacional enmarca todo el campo de la IA.",url:"https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"},
+  {date:"1956-08-31",title:"Conferencia de Dartmouth",company:"academic",desc:"John McCarthy, Marvin Minsky, Claude Shannon y Nathaniel Rochester acuñan el término «Inteligencia Artificial» en el Dartmouth College. El campo moderno nace.",url:"https://en.wikipedia.org/wiki/Dartmouth_workshop"},
+  {date:"1958-07-01",title:"El Perceptrón",company:"academic",desc:"Frank Rosenblatt construye el Perceptrón Mark I — la primera red neuronal en hardware.",url:"https://en.wikipedia.org/wiki/Perceptron"},
+  // ── Años 60 ──
+  {date:"1966-01-01",title:"ELIZA — El Primer Chatbot",company:"academic",desc:"Joseph Weizenbaum en el MIT crea ELIZA, simulando un psicoterapeuta mediante reconocimiento de patrones. El primer momento viral de la IA.",url:"https://en.wikipedia.org/wiki/ELIZA"},
+  {date:"1966-11-01",title:"Shakey el Robot",company:"academic",desc:"SRI construye a Shakey — el primer robot capaz de percibir su entorno, planificar y navegar de forma autónoma.",url:"https://en.wikipedia.org/wiki/Shakey_the_robot"},
+  // ── Años 70 ──
+  {date:"1972-01-01",title:"Sistema Experto MYCIN",company:"academic",desc:"Stanford desarrolla MYCIN, capaz de diagnosticar infecciones de sangre mejor que muchos médicos. Nunca fue desplegado.",url:"https://en.wikipedia.org/wiki/Mycin"},
+  {date:"1973-10-01",title:"Informe Lighthill — Primer Invierno de la IA",company:"academic",desc:"Una devastadora crítica gubernamental desencadena recortes masivos de financiamiento. Comienza el primer Invierno de la IA.",url:"https://en.wikipedia.org/wiki/Lighthill_report"},
+  // ── Años 80 ──
+  {date:"1980-01-01",title:"Auge de los Sistemas Expertos",company:"academic",desc:"Miles de millones fluyen hacia los sistemas expertos. Japón lanza la Quinta Generación. La IA se vuelve comercial.",url:"https://en.wikipedia.org/wiki/Expert_system"},
+  {date:"1986-07-01",title:"Redescubrimiento de la Retropropagación",company:"academic",desc:"Rumelhart, Hinton y Williams publican la retropropagación — la base matemática de todo el aprendizaje profundo moderno.",url:"https://en.wikipedia.org/wiki/Backpropagation"},
+  {date:"1987-01-01",title:"Segundo Invierno de la IA",company:"academic",desc:"Los sistemas expertos no logran generalizar. El mercado de máquinas Lisp colapsa. La financiación se agota durante una década.",url:"https://en.wikipedia.org/wiki/AI_winter"},
+  // ── Años 90 ──
+  {date:"1997-05-11",title:"Deep Blue Derrota a Kasparov",company:"ibm",desc:"Deep Blue de IBM derrota al campeón mundial de ajedrez, generando titulares globales y reavivando la fascinación del público por la IA.",url:"https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"},
+  {date:"1997-11-01",title:"Invención de las Redes LSTM",company:"academic",desc:"Hochreiter y Schmidhuber resuelven el problema del gradiente desvaneciente. Las LSTM impulsan el reconocimiento de voz durante 20 años.",url:"https://en.wikipedia.org/wiki/Long_short-term_memory"},
+  // ── Años 2000 ──
+  {date:"2006-07-01",title:"El Avance del Aprendizaje Profundo de Hinton",company:"academic",desc:"Geoffrey Hinton reaviva las redes neuronales con entrenamiento capa por capa, ganando el título de «Padrino de la IA».",url:"https://en.wikipedia.org/wiki/Deep_learning"},
+  {date:"2007-06-23",title:"Lanzamiento de Nvidia CUDA",company:"other",desc:"Nvidia lanza CUDA, permitiendo computación de propósito general en GPU. Esto se convertirá en la columna vertebral de todo el entrenamiento de aprendizaje profundo.",url:"https://en.wikipedia.org/wiki/CUDA"},
+  {date:"2009-01-01",title:"Creación de ImageNet",company:"academic",desc:"Fei-Fei Li lanza 14 millones de imágenes etiquetadas. El punto de referencia que encenderá la revolución del aprendizaje profundo.",url:"https://en.wikipedia.org/wiki/ImageNet"},
+  // ── Años 2010 ──
+  {date:"2011-02-14",title:"Watson Gana en Jeopardy!",company:"ibm",desc:"Watson de IBM derrota a los campeones Ken Jennings y Brad Rutter en televisión nacional.",url:"https://en.wikipedia.org/wiki/Watson_(computer)#Jeopardy!"},
+  {date:"2011-10-04",title:"Lanzamiento de Siri",company:"other",desc:"Apple presenta Siri con el iPhone 4S — el primer asistente de voz con IA para el mercado masivo. Pone la IA en millones de bolsillos de la noche a la mañana.",url:"https://en.wikipedia.org/wiki/Siri"},
+  {date:"2012-09-30",title:"AlexNet — El Momento del Aprendizaje Profundo",company:"academic",desc:"Krizhevsky e Hinton aplastan ImageNet con redes neuronales profundas y GPUs. El error cae a la mitad. Comienza la era del aprendizaje profundo.",url:"https://en.wikipedia.org/wiki/AlexNet"},
+  {date:"2014-06-01",title:"Invención de las GANs",company:"academic",desc:"Ian Goodfellow introduce las Redes Generativas Antagónicas — la base de la generación de imágenes con IA.",url:"https://en.wikipedia.org/wiki/Generative_adversarial_network"},
+  {date:"2015-06-01",title:"Google Deep Dream",company:"google",desc:"Las visualizaciones de redes neuronales se vuelven virales. El arte psicodélico generado por IA entra en la conciencia pública.",url:"https://en.wikipedia.org/wiki/DeepDream"},
+  {date:"2015-12-11",title:"Fundación de OpenAI",company:"openai",desc:"Sam Altman, Elon Musk y otros fundan OpenAI como laboratorio de investigación de IA sin fines de lucro con 1.000 millones de dólares comprometidos, con el objetivo de que la IA beneficie a toda la humanidad.",url:"https://en.wikipedia.org/wiki/OpenAI"},
+  {date:"2016-03-15",title:"AlphaGo Derrota a Lee Sedol",company:"google",desc:"AlphaGo de DeepMind gana 4-1. El movimiento 37 es llamado el momento más bello de la IA.",url:"https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"},
+  {date:"2017-06-12",title:"«La Atención es Todo lo que Necesitas»",company:"google",desc:"El artículo del Transformer. La auto-atención impulsará GPT, BERT y todos los grandes modelos de lenguaje que vendrán después.",url:"https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"},
+  {date:"2018-03-17",title:"Escándalo de Cambridge Analytica",company:"other",desc:"Millones de perfiles de Facebook recopilados para la segmentación psicográfica impulsada por ML durante las elecciones de 2016. Siguen audiencias en el Congreso. El mundo despierta al lado oscuro de la IA.",url:"https://en.wikipedia.org/wiki/Facebook%E2%80%93Cambridge_Analytica_data_scandal"},
+  {date:"2018-10-11",title:"Lanzamiento de BERT",company:"google",desc:"El transformer bidireccional de Google revoluciona el PLN y mejora drásticamente la búsqueda.",url:"https://en.wikipedia.org/wiki/BERT_(language_model)"},
+  {date:"2019-02-14",title:"GPT-2 — «Demasiado Peligroso para Publicar»",company:"openai",desc:"1.500 millones de parámetros. Texto tan convincente que OpenAI inicialmente retiene el modelo completo.",url:"https://openai.com/index/gpt-2-1-5b-release/"},
+  // ── 2020 ──
+  {date:"2020-06-11",title:"GPT-3 — 175.000 Millones de Parámetros",company:"openai",desc:"175.000 millones de parámetros. Aprendizaje de pocos ejemplos. La conversación sobre la AGI se pone seria.",url:"https://en.wikipedia.org/wiki/GPT-3"},
+  {date:"2020-11-30",title:"AlphaFold 2 Resuelve el Plegado de Proteínas",company:"google",desc:"AlphaFold 2 de DeepMind resuelve el problema del plegado de proteínas de 50 años, prediciendo estructuras 3D con precisión atómica. Más tarde gana el Premio Nobel de Química.",url:"https://en.wikipedia.org/wiki/AlphaFold"},
+  // ── 2021 ──
+  {date:"2021-01-05",title:"DALL·E — Texto a Imágenes",company:"openai",desc:"Describe una imagen y la IA la crea. La imaginación se convierte en visual a través del lenguaje.",url:"https://openai.com/index/dall-e/"},
+  {date:"2021-06-29",title:"Vista Previa de GitHub Copilot",company:"other",desc:"GitHub y OpenAI lanzan Copilot — un programador par con IA que autocompleta código en tiempo real. La primera herramienta de codificación con IA masiva cambia la forma en que trabajan los desarrolladores.",url:"https://en.wikipedia.org/wiki/GitHub_Copilot"},
+  {date:"2021-09-01",title:"Fundación de Anthropic",company:"anthropic",desc:"Dario y Daniela Amodei dejan OpenAI para fundar Anthropic, enfocada en investigación de seguridad en IA. Pioneros de la IA Constitucional — entrenando sistemas para ser útiles, inofensivos y honestos.",url:"https://en.wikipedia.org/wiki/Anthropic"},
+  // ── 2022 ──
+  {date:"2022-04-06",title:"DALL·E 2",company:"openai",desc:"Un salto masivo en la calidad de generación de imágenes con IA. Las imágenes fotorrealistas a partir de texto se vuelven posibles por primera vez.",url:"https://openai.com/index/dall-e-2/"},
+  {date:"2022-07-12",title:"Lanzamiento Beta de Midjourney",company:"other",desc:"Midjourney abre su beta en Discord. El arte generado por IA se vuelve masivo mientras los usuarios crean imágenes impresionantes a través de simples indicaciones de texto. Nace todo un movimiento creativo.",url:"https://en.wikipedia.org/wiki/Midjourney"},
+  {date:"2022-07-22",title:"Base de Datos AlphaFold — 200M de Proteínas",company:"google",desc:"DeepMind publica estructuras predichas para prácticamente todas las proteínas conocidas por la ciencia — más de 200 millones. Disponible gratuitamente para investigadores de todo el mundo.",url:"https://alphafold.ebi.ac.uk/"},
+  {date:"2022-08-22",title:"Stable Diffusion como Código Abierto",company:"other",desc:"Stability AI publica como código abierto la generación de imágenes de alta calidad. Sigue una explosión de herramientas de arte con IA.",url:"https://en.wikipedia.org/wiki/Stable_Diffusion"},
+  {date:"2022-09-21",title:"Whisper — Reconocimiento de Voz de Código Abierto",company:"openai",desc:"OpenAI publica Whisper como código abierto, un modelo de reconocimiento de voz entrenado en 680.000 horas de audio. Se acerca a la precisión de transcripción humana en docenas de idiomas.",url:"https://openai.com/index/whisper/"},
+  {date:"2022-11-30",title:"Lanzamiento de ChatGPT",company:"openai",desc:"100 millones de usuarios en dos meses. La aplicación de crecimiento más rápido de la historia. La era de la IA generativa comienza oficialmente.",url:"https://openai.com/index/chatgpt/"},
+  // ── 2023 ──
+  {date:"2023-02-06",title:"Google Anuncia Bard",company:"google",desc:"La respuesta de Google a ChatGPT. La carrera de IA entre las grandes tecnológicas comienza.",url:"https://blog.google/technology/ai/bard-google-ai-search-updates/"},
+  {date:"2023-02-07",title:"Bing AI — Microsoft + OpenAI",company:"other",desc:"Microsoft integra GPT-4 en la Búsqueda de Bing y el navegador Edge. La asociación de 13.000 millones de dólares con OpenAI transforma el panorama de las búsquedas y la industria tecnológica.",url:"https://en.wikipedia.org/wiki/Microsoft_Bing#AI-powered_Bing"},
+  {date:"2023-03-14",title:"Lanzamiento de GPT-4",company:"openai",desc:"Primer gran modelo multimodal. Imágenes + texto. Obtiene el percentil 90 en el examen de abogacía.",url:"https://openai.com/index/gpt-4/"},
+  {date:"2023-03-14",title:"Lanzamiento de Claude 1",company:"anthropic",desc:"El primer modelo público de Anthropic. La IA Constitucional llega al mundo.",url:"https://www.anthropic.com/news/introducing-claude"},
+  {date:"2023-07-11",title:"Claude 2 — Acceso Público",company:"anthropic",desc:"Ventana de contexto de 100K. Primer modelo de Anthropic en claude.ai.",url:"https://www.anthropic.com/news/claude-2"},
+  {date:"2023-07-18",title:"Llama 2 como Código Abierto",company:"meta",desc:"Meta publica Llama 2 como código abierto. Comienza el movimiento de modelos de peso abierto.",url:"https://ai.meta.com/llama/"},
+  {date:"2023-09-27",title:"Lanzamiento de Mistral 7B",company:"other",desc:"La startup francesa Mistral AI lanza un modelo de 7.000 millones de parámetros que supera a modelos mucho más grandes. Europa entra en la carrera de los LLM. El código abierto se vuelve más competitivo.",url:"https://en.wikipedia.org/wiki/Mistral_AI"},
+  {date:"2023-11-06",title:"GPT-4 Turbo + DALL·E 3",company:"openai",desc:"DevDay de OpenAI: GPT-4 Turbo con contexto de 128K, integración de DALL·E 3 y GPTs personalizados. Sam Altman es despedido por la junta 11 días después.",url:"https://en.wikipedia.org/wiki/GPT-4"},
+  {date:"2023-11-17",title:"Sam Altman Despedido y Reincorporado",company:"openai",desc:"La junta de OpenAI despide a Sam Altman. Microsoft le ofrece un trabajo. El 95% de los empleados amenaza con renunciar. Cinco días de caos terminan con Altman reinstalado y una nueva junta. La semana más dramática de la historia tecnológica.",url:"https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI"},
+  {date:"2023-12-06",title:"Gemini 1.0",company:"google",desc:"El primer modelo nativamente multimodal de Google DeepMind en tres tamaños.",url:"https://blog.google/technology/ai/google-gemini-ai/"},
+  // ── 2024 ──
+  {date:"2024-02-15",title:"Vista Previa de Sora",company:"openai",desc:"Videos generados por IA de 60 segundos a partir de texto. El mundo creativo queda pasmado.",url:"https://openai.com/index/sora/"},
+  {date:"2024-03-04",title:"Familia Claude 3",company:"anthropic",desc:"Haiku, Sonnet, Opus. Nuevos referentes en razonamiento y codificación.",url:"https://www.anthropic.com/news/claude-3-family"},
+  {date:"2024-04-18",title:"Llama 3",company:"meta",desc:"El código abierto se acerca a la calidad de la frontera.",url:"https://ai.meta.com/blog/meta-llama-3/"},
+  {date:"2024-05-13",title:"GPT-4o — Omni",company:"openai",desc:"Voz, visión y texto en un solo modelo. La IA de voz en tiempo real llega.",url:"https://openai.com/index/hello-gpt-4o/"},
+  {date:"2024-06-10",title:"Anuncio de Apple Intelligence",company:"other",desc:"Apple presenta Apple Intelligence en la WWDC — integrando IA en iOS, macOS y Siri con modelos en dispositivo y una alianza con OpenAI. La IA llega a 2.000 millones de dispositivos Apple.",url:"https://en.wikipedia.org/wiki/Apple_Intelligence"},
+  {date:"2024-06-20",title:"Claude 3.5 Sonnet",company:"anthropic",desc:"Rendimiento nivel Opus a precio Sonnet. El mejor modelo de codificación.",url:"https://www.anthropic.com/news/claude-3-5-sonnet"},
+  {date:"2024-08-01",title:"Entra en Vigor la Ley de IA de la UE",company:"other",desc:"La primera ley integral de IA del mundo entra en vigor. Clasifica los sistemas de IA por nivel de riesgo y prohíbe ciertos usos como la puntuación social. Comienza la era regulatoria de la IA.",url:"https://en.wikipedia.org/wiki/Artificial_Intelligence_Act"},
+  {date:"2024-09-12",title:"OpenAI o1 — Razonamiento",company:"openai",desc:"Razonamiento paso a paso. Ciencia y matemáticas a nivel de doctorado.",url:"https://openai.com/index/learning-to-reason-with-llms/"},
+  {date:"2024-09-18",title:"Auge de la Codificación con Cursor AI",company:"other",desc:"Cursor, un editor de código nativo en IA, recauda 60 millones de dólares mientras las herramientas de codificación con IA transforman el desarrollo de software. Millones de desarrolladores adoptan flujos de trabajo asistidos por IA.",url:"https://www.cursor.com/"},
+  {date:"2024-10-08",title:"Premios Nobel para la IA",company:"academic",desc:"Geoffrey Hinton gana el Premio Nobel de Física por las redes neuronales. Una semana después, Demis Hassabis gana el de Química por AlphaFold. La investigación en IA es reconocida como transformadora de la ciencia.",url:"https://en.wikipedia.org/wiki/2024_Nobel_Prize_in_Physics"},
+  {date:"2024-10-29",title:"Claude Uso del Computador",company:"anthropic",desc:"Anthropic lanza la capacidad de Claude para ver e interactuar con pantallas de computadora — haciendo clic, escribiendo y navegando software de forma autónoma. La IA pasa del texto a la acción.",url:"https://www.anthropic.com/news/3-5-sonnet-computer-use"},
+  {date:"2024-11-25",title:"Protocolo de Contexto de Modelo (MCP)",company:"anthropic",desc:"Anthropic publica MCP como código abierto, un estándar universal para conectar la IA con herramientas y fuentes de datos externas. Se convierte en el «puerto USB de la IA» — adoptado en toda la industria.",url:"https://www.anthropic.com/news/model-context-protocol"},
+  {date:"2024-12-09",title:"Gemini 2.0 Flash",company:"google",desc:"Generación nativa de imágenes y streaming multimodal en tiempo real.",url:"https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/"},
+  // ── 2025 ──
+  {date:"2025-01-20",title:"DeepSeek-R1",company:"deepseek",desc:"Razonamiento de código abierto al nivel de o1. Número 1 en la App Store de EE.UU. Una startup china sacude al mundo de la IA.",url:"https://api-docs.deepseek.com/news/news250120"},
+  {date:"2025-02-24",title:"Lanzamiento de Claude Code",company:"anthropic",desc:"Codificación agencial desde la terminal. Los desarrolladores delegan tareas completas de programación a la IA.",url:"https://www.anthropic.com/news/claude-code"},
+  {date:"2025-03-25",title:"Gemini 2.5 Pro",company:"google",desc:"Modo Deep Think. Primero en los rankings de LMArena.",url:"https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/"},
+  {date:"2025-05-22",title:"Claude 4 y Sonnet 4",company:"anthropic",desc:"La generación Claude 4. Uso de herramientas agencial a escala sin precedentes.",url:"https://www.anthropic.com/news/claude-4"},
+  {date:"2025-07-23",title:"Llama 4 — Contexto de 10M",company:"meta",desc:"Contexto de 10 millones de tokens para código abierto.",url:"https://ai.meta.com/blog/llama-4/"},
+  {date:"2025-08-07",title:"GPT-5",company:"openai",desc:"Grandes avances en razonamiento y resolución de problemas científicos.",url:"https://openai.com/index/gpt-5/"},
+  {date:"2025-09-09",title:"Claude Sonnet 4.5",company:"anthropic",desc:"77,2% en SWE-bench. El más alto registrado. Líder en codificación con IA.",url:"https://www.anthropic.com/news/claude-sonnet-4-5"},
+  {date:"2025-11-14",title:"Lanzamiento de OpenClaw",company:"other",desc:"Agente de IA de código abierto se vuelve viral. 247K estrellas en GitHub.",url:"https://github.com/openclaw/openclaw"},
+  {date:"2025-11-17",title:"Grok 4.1 de xAI",company:"other",desc:"Comienzan cuatro modelos insignia en 25 días. xAI entra en la carrera de la frontera.",url:"https://x.ai/"},
+  {date:"2025-11-18",title:"Gemini 3.0",company:"google",desc:"Multimodal de nueva generación. Un día después de Grok.",url:"https://blog.google/technology/google-deepmind/"},
+  {date:"2025-11-24",title:"Claude Opus 4.5",company:"anthropic",desc:"La carrera de modelos de noviembre. Cara a cara con todos los modelos insignia.",url:"https://www.anthropic.com/news"},
+  {date:"2025-11-25",title:"Codex-Max",company:"openai",desc:"Comprensión de bases de código y razonamiento multi-archivo.",url:"https://openai.com/"},
+  {date:"2025-12-11",title:"GPT-5.2",company:"openai",desc:"Cierra el sprint de cuatro modelos insignia en 25 días.",url:"https://openai.com/"},
+  // ── 2026 ──
+  {date:"2026-01-30",title:"Rebranding de OpenClaw",company:"other",desc:"Clawdbot → Moltbot → OpenClaw. 247K estrellas.",url:"https://github.com/openclaw/openclaw"},
+  {date:"2026-02-05",title:"Claude Opus 4.6",company:"anthropic",desc:"Contexto de 1M de tokens. Capacidades agenciales. Modo Cowork para automatización de escritorio.",url:"https://www.anthropic.com/news/claude-opus-4-6"},
+  {date:"2026-02-20",title:"AlphaEvolve",company:"google",desc:"Optimización autónoma de código mediante estrategias evolutivas.",url:"https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"},
+  {date:"2026-03-06",title:"Modelos de Código Abierto de GPT",company:"openai",desc:"gpt-oss-120b y gpt-oss-20b. OpenAI se vuelve de código abierto.",url:"https://openai.com/"},
+  {date:"2026-04-02",title:"Gemma 4 — IA de Borde de Código Abierto",company:"google",desc:"Google lanza Gemma 4 bajo Apache 2.0. Cuatro tamaños de modelo con contexto de 256K, visión y audio nativos, más de 140 idiomas — ejecutándose sin conexión en teléfonos, Raspberry Pi y dispositivos de borde. Más de 400M de descargas en la familia Gemma.",url:"https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"},
+  {date:"2026-04-07",title:"Vista Previa de Claude Mythos",company:"anthropic",desc:"Anthropic presenta Mythos, un modelo de frontera que supera a Opus 4.6 en razonamiento y codificación agencial. Implementado a través del Proyecto Glasswing — una iniciativa de ciberseguridad con Apple, Amazon, Microsoft y otros — descubre miles de vulnerabilidades de día cero en sistemas críticos.",url:"https://techcrunch.com/2026/04/07/anthropic-mythos-ai-model-preview-security/"},
+];
+
+events.sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+const companyNames={anthropic:"Anthropic",openai:"OpenAI",google:"Google DeepMind",meta:"Meta",deepseek:"DeepSeek",openclaw:"OpenClaw",other:"Otros",academic:"Académico",ibm:"IBM"};
+
+const yearCounts={};
+events.forEach(e=>{const y=parseInt(e.date);yearCounts[y]=(yearCounts[y]||0)+1;});
+function getDensity(date){
+  const yr=parseInt(date);let n=0;
+  for(let y=yr-2;y<=yr+2;y++)n+=(yearCounts[y]||0);
+  if(n>=8)return"dense";if(n>=3)return"moderate";return"sparse";
+}
+
+const eras=[
+  {before:"1950-10-01",label:"El Nacimiento de la IA",range:"Años 50"},
+  {before:"1966-01-01",label:"Optimismo Temprano",range:"Años 60"},
+  {before:"1973-10-01",label:"Los Inviernos de la IA",range:"Años 70 – 80"},
+  {before:"1997-05-11",label:"Renacimiento",range:"Años 90 – 2000"},
+  {before:"2012-09-30",label:"Era del Aprendizaje Profundo",range:"Años 2010"},
+  {before:"2022-11-30",label:"La Explosión de la IA Generativa",range:"2022 – Presente"},
+];
+
+const timeline=document.getElementById("timeline");
+const reversed=[...events].reverse();
+let side=0;
+let lastEraIdx=-1;
+
+reversed.forEach((ev,ri)=>{
+  const origIdx=events.length-1-ri;
+
+  for(let ei=eras.length-1;ei>=0;ei--){
+    if(ev.date<=eras[ei].before && ei!==lastEraIdx){
+      const alreadyInserted=timeline.querySelector(`[data-era-idx="${ei}"]`);
+      if(!alreadyInserted){
+        const div=document.createElement("div");
+        div.className="era-divider";div.dataset.eraIdx=ei;div.style.clear="both";
+        div.innerHTML=`<span class="era-tag">${eras[ei].label}<span class="era-year-range">${eras[ei].range}</span></span>`;
+        timeline.appendChild(div);
+        lastEraIdx=ei;
+      }
+      break;
+    }
+  }
+
+  const el=document.createElement("div");
+  const density=getDensity(ev.date);
+  const sideClass=(side%2===0)?"left":"right";
+  side++;
+  el.className=`event ev-${ev.company} ${sideClass}`;
+  el.dataset.company=ev.company;
+  el.dataset.index=origIdx;
+  el.dataset.era=density;
+
+  const d=new Date(ev.date+"T12:00:00");
+  const yr=d.getFullYear();
+  const mon=d.toLocaleDateString("es-ES",{month:"short"});
+  const day=d.getDate();
+  const dateLine1=yr<2020?"":`${mon} ${day}`;
+  const dateLine2=yr.toString();
+
+  el.innerHTML=`
+    <div class="event-card" onclick="openModal(${origIdx})">
+      <div class="event-title">${ev.title}</div>
+      <div class="event-desc">${ev.desc}</div>
+      <span class="company-badge">${companyNames[ev.company]}</span>
+      <span class="click-hint">Leer más →</span>
+    </div>
+    <div class="connector"></div>
+    <div class="node" onclick="openModal(${origIdx})"></div>
+    <div class="node-date">${dateLine1?dateLine1+"<br>":""}${dateLine2}</div>`;
+  timeline.appendChild(el);
+});
+
+window.addEventListener("load",()=>{
+  window.scrollTo(0,document.body.scrollHeight);
+  setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),100);
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")});
+},{threshold:0.1,rootMargin:"0px 0px -50px 0px"});
+document.querySelectorAll(".event").forEach(el=>observer.observe(el));
+
+const gridOverlay=document.getElementById("grid-overlay");
+const speedLines=document.getElementById("speed-lines");
+const progressFill=document.getElementById("progress-fill");
+const progressYear=document.getElementById("progress-year");
+const nebula1=document.getElementById("nebula1");
+const nebula2=document.getElementById("nebula2");
+const nebula3=document.getElementById("nebula3");
+
+for(let i=0;i<15;i++){
+  const l=document.createElement("div");l.className="speed-line";
+  l.style.top=(5+Math.random()*90)+"%";
+  l.style.opacity=(0.3+Math.random()*0.7);
+  speedLines.appendChild(l);
+}
+
+let lastScroll=0,velocity=0;
+
+function onScroll(){
+  const st=window.scrollY;
+  const maxScroll=document.body.scrollHeight-window.innerHeight;
+  const progress=1-(st/maxScroll);
+  const timeProgress=1-progress;
+
+  velocity=Math.abs(st-lastScroll);
+  lastScroll=st;
+
+  progressFill.style.height=(timeProgress*100)+"%";
+
+  const yearRange=2026-1950;
+  const currentYear=Math.round(1950+timeProgress*yearRange);
+  progressYear.textContent=currentYear;
+
+  nebula1.style.opacity=Math.max(0,timeProgress-0.3)*0.8;
+  nebula2.style.opacity=Math.max(0,timeProgress-0.5)*1;
+  nebula3.style.opacity=Math.max(0,timeProgress-0.7)*1;
+
+  gridOverlay.style.opacity=Math.max(0,(timeProgress-0.6))*0.6;
+  speedLines.style.opacity=(velocity>15&&timeProgress>0.5)?Math.min(1,velocity/60):0;
+
+  const s1=document.getElementById("stars1");
+  const s2=document.getElementById("stars2");
+  s1.style.transform=`translateY(${st*0.05}px)`;
+  s2.style.transform=`translateY(${st*0.12}px)`;
+}
+
+window.addEventListener("scroll",onScroll,{passive:true});
+requestAnimationFrame(onScroll);
+
+// ─── FILTERS ────────────────────────────────────────────────────
+const filterContainer=document.getElementById("filters");
+["all",...new Set(events.map(e=>e.company))].forEach(c=>{
+  const btn=document.createElement("button");
+  btn.className="filter-btn"+(c==="all"?" active":"");
+  btn.dataset.filter=c;
+  btn.textContent=c==="all"?"Todos":companyNames[c]||c;
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===c));
+    document.querySelectorAll(".event").forEach(el=>{
+      el.classList.toggle("hidden-filter",c!=="all"&&el.dataset.company!==c);
+    });
+  });
+  filterContainer.appendChild(btn);
+});
+
+// ─── MODAL ──────────────────────────────────────────────────────
+const overlay=document.getElementById("modal-overlay");
+function openModal(i){
+  const ev=events[i];const d=new Date(ev.date+"T12:00:00");
+  const ds=d.getFullYear()<2000?d.getFullYear().toString():d.toLocaleDateString("es-ES",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  document.getElementById("modal-badge").innerHTML=`<span class="company-badge" style="color:var(--${ev.company});border-color:var(--${ev.company})">${companyNames[ev.company]}</span>`;
+  document.getElementById("modal-title").textContent=ev.title;
+  document.getElementById("modal-date").textContent=ds;
+  document.getElementById("modal-desc").textContent=ev.desc;
+  document.getElementById("modal-link").href=ev.url;
+  overlay.classList.add("open");
+}
+document.getElementById("modal-close").addEventListener("click",()=>overlay.classList.remove("open"));
+overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")overlay.classList.remove("open")});
+
+// ─── CHART ──────────────────────────────────────────────────────
+function toggleChart(){
+  const co=document.getElementById("chart-overlay");
+  co.classList.toggle("open");
+  if(co.classList.contains("open"))drawChart();
+}
+
+let chartDrawn=false;
+function drawChart(){
+  if(chartDrawn)return;chartDrawn=true;
+  const counts={};
+  events.forEach(ev=>{const yr=parseInt(ev.date);if(yr<=2025)counts[yr]=(counts[yr]||0)+1;});
+
+  const minYear=Math.min(...Object.keys(counts).map(Number));
+  const maxYear=2025;
+  const allYears=[];
+  for(let y=minYear;y<=maxYear;y++)allYears.push({year:y,count:counts[y]||0});
+
+  const smoothed=allYears.map((d,i)=>{
+    const distFromEnd=allYears.length-1-i;
+    const halfWin=distFromEnd<3?1:distFromEnd<5?2:3;
+    let sum=0,n=0;
+    for(let j=Math.max(0,i-halfWin);j<=Math.min(allYears.length-1,i+halfWin);j++){sum+=allYears[j].count;n++;}
+    return{year:d.year,count:d.count,smooth:sum/n};
+  });
+
+  const canvas=document.getElementById("accelChart");
+  const ctx=canvas.getContext("2d");
+  const dpr=window.devicePixelRatio||1;
+  const cw=canvas.parentElement.offsetWidth-48,ch=320;
+  canvas.width=cw*dpr;canvas.height=ch*dpr;
+  canvas.style.width=cw+"px";canvas.style.height=ch+"px";
+  ctx.scale(dpr,dpr);
+
+  const pad={top:24,right:20,bottom:44,left:48};
+  const w=cw-pad.left-pad.right,h=ch-pad.top-pad.bottom;
+  const maxSmooth=Math.max(...smoothed.map(d=>d.smooth));
+  const maxCount=Math.max(...allYears.map(d=>d.count));
+  const yMax=Math.max(maxSmooth,maxCount)*1.15;
+
+  function xP(yr){return pad.left+((yr-minYear)/(maxYear-minYear))*w;}
+  function yP(c){return pad.top+h-(c/yMax)*h;}
+
+  ctx.strokeStyle="rgba(255,255,255,0.06)";ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){const yy=pad.top+(h/5)*i;ctx.beginPath();ctx.moveTo(pad.left,yy);ctx.lineTo(cw-pad.right,yy);ctx.stroke();}
+
+  [{s:1950,e:1979,c:"rgba(110,231,183,0.03)",l:"IA Temprana"},{s:1980,e:2011,c:"rgba(167,139,250,0.03)",l:"Inviernos y Renacimiento"},{s:2012,e:2021,c:"rgba(66,133,244,0.04)",l:"Aprendizaje Profundo"},{s:2022,e:2025,c:"rgba(212,165,116,0.06)",l:"IA Generativa"}].forEach(era=>{
+    const x1=Math.max(pad.left,xP(era.s)),x2=Math.min(cw-pad.right,xP(era.e));
+    ctx.fillStyle=era.c;ctx.fillRect(x1,pad.top,x2-x1,h);
+    ctx.fillStyle="rgba(255,255,255,0.2)";ctx.font="500 9px Inter";ctx.textAlign="center";
+    ctx.fillText(era.l,(x1+x2)/2,pad.top+12);
+  });
+
+  function drawSmoothCurve(pts,tension){
+    tension=tension||0.3;
+    ctx.moveTo(pts[0].x,pts[0].y);
+    for(let i=0;i<pts.length-1;i++){
+      const cp1x=pts[i].x+(pts[i+1].x-pts[i].x)*tension;
+      const cp1y=pts[i].y;
+      const cp2x=pts[i+1].x-(pts[i+1].x-pts[i].x)*tension;
+      const cp2y=pts[i+1].y;
+      ctx.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,pts[i+1].x,pts[i+1].y);
+    }
+  }
+
+  // Bars
+  const barW=Math.max(2,(w/(maxYear-minYear+1))*0.6);
+  allYears.forEach(d=>{
+    if(d.count===0)return;
+    const x=xP(d.year)-barW/2;
+    const y=yP(d.count);
+    const barH=pad.top+h-y;
+    const grad=ctx.createLinearGradient(0,y,0,y+barH);
+    grad.addColorStop(0,"rgba(167,139,250,0.5)");
+    grad.addColorStop(1,"rgba(167,139,250,0.05)");
+    ctx.fillStyle=grad;
+    ctx.fillRect(x,y,barW,barH);
+  });
+
+  // Smooth line
+  const linePts=smoothed.map(d=>({x:xP(d.year),y:yP(d.smooth)}));
+  const lineGrad=ctx.createLinearGradient(xP(minYear),0,xP(maxYear),0);
+  lineGrad.addColorStop(0,"rgba(110,231,183,0.6)");
+  lineGrad.addColorStop(0.6,"rgba(66,133,244,0.8)");
+  lineGrad.addColorStop(1,"rgba(212,165,116,1)");
+  ctx.beginPath();
+  drawSmoothCurve(linePts,0.4);
+  ctx.strokeStyle=lineGrad;ctx.lineWidth=2.5;ctx.stroke();
+
+  // Axes
+  ctx.strokeStyle="rgba(255,255,255,0.15)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(pad.left,pad.top);ctx.lineTo(pad.left,pad.top+h);ctx.lineTo(cw-pad.right,pad.top+h);ctx.stroke();
+
+  ctx.fillStyle="rgba(255,255,255,0.4)";ctx.font="500 10px Inter";ctx.textAlign="center";
+  [1950,1960,1970,1980,1990,2000,2010,2020,2025].forEach(yr=>{
+    ctx.fillText(yr,xP(yr),pad.top+h+14);
+  });
+  ctx.textAlign="right";ctx.font="10px Inter";
+  for(let i=0;i<=5;i++){
+    const val=Math.round(yMax/5*i);
+    ctx.fillText(val,pad.left-6,yP(val)+4);
+  }
+
+  // Stats
+  let before2020=0,after2020=0;
+  events.forEach(ev=>{const yr=parseInt(ev.date);if(yr<=2025){if(yr<2020)before2020++;else after2020++;}});
+  document.getElementById("stat-decades").textContent=before2020;
+  document.getElementById("stat-recent").textContent=after2020;
+  const ratio=(after2020/6)/(before2020/69);
+  document.getElementById("stat-ratio").textContent=ratio.toFixed(1)+"×";
+}
+</script>
+</body>
+</html>
